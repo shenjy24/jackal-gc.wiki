@@ -17,6 +17,16 @@
 - `Full GC`发生的频率，每隔几天发生一次`Full GC`还可以接受，但是每隔1小时发生一次`Full GC`则不可接受；
 - `Full GC`的耗时，这张图里的`Full GC`耗时10ms，实际运行中如果发生`Full GC`，耗时会比这个多很多。
 
+基础配置参数中，`-XX:+PrintGCApplicationStoppedTime`和`-XX:+PrintGCApplicationConcurrentTime`这两个参数可以提供额外有用的信息，如下图所示：
+```
+Total time for which application threads were stopped: 0.0020598 seconds, Stopping threads took: 0.0000188 seconds
+Application time: 0.0038916 seconds
+```
+- 记录了应用线程在安全点被暂停的总时间（也就是STW的总时间）；
+- 记录了让所有应用线程进入安全点所花费的总时间；
+- 记录了在两个安全点之间应用线程运行的时间。
+
+
 
 #### 参考资料
 [深入理解G1的GC日志](https://juejin.cn/post/6844903893906751501)
